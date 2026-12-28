@@ -17,6 +17,7 @@ dev = ["pytest", "ruff"]
 
 [tool.ruff]
 line-length = 110
+extend-exclude = ["notebook"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
