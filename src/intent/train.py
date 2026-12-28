@@ -25,8 +25,9 @@ def main():
     out_dir = Path(cfg["artifacts_dir"]) / args.model
     if cfg.get("extra_train"):          # your own additional rows: text,intent,script
         extra = standardize(pd.read_csv(cfg["extra_train"], encoding="utf-8-sig"))
-        overlap = set(keys(extra)) & set(keys(val_df))
-        extra = extra[~keys(extra).isin(overlap)]
+        extra_keys = keys(extra)
+        overlap = set(extra_keys) & set(keys(val_df))
+        extra = extra[~extra_keys.isin(overlap)]
         print(f"adding {len(extra)} extra rows ({len(overlap)} duplicates of validation removed)")
         train_df = pd.concat([train_df, extra], ignore_index=True)
     if cfg.get("augment_bl"):

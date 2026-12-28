@@ -55,6 +55,7 @@ def main():
     scripts = df["script"].to_numpy()
 
     prob_cache = {"baseline": {}, "banglishbert": {}, "ensemble": {}}
+    model_names = list(prob_cache)
     for seed in args.seeds:
         prob_cache["baseline"][seed] = baseline.load(f"artifacts/base_s{seed}/baseline")(texts)
         prob_cache["banglishbert"][seed] = transformer.load(f"artifacts/base_s{seed}/transformer")(texts)
@@ -74,14 +75,14 @@ def main():
 
     metrics = ["coverage", "answered_acc", "handoff", "oos_pred_oos", "oos_handoff", "oos_wrong"]
     agg = raw.groupby(["model", "threshold"])[metrics].agg(["mean", "std"])
-    for model_name in ["baseline", "banglishbert", "ensemble"]:
+    for model_name in model_names:
         print(f"\n=== {model_name.upper()} ({args.split}, mean ± std over seeds {args.seeds}) ===")
         print(agg.loc[model_name].round(3).to_string())
 
-    # Script breakdown at chosen operating threshold (default printed for ensemble @ 0.40 & 0.50)
+    # per-script breakdown around the candidate handoff range
     script_rows = []
     for thr in [0.35, 0.40, 0.45, 0.50, 0.55]:
-        for model_name in ["baseline", "banglishbert", "ensemble"]:
+        for model_name in model_names:
             for seed, probs in prob_cache[model_name].items():
                 for s in sorted(set(scripts.tolist())):
                     mask = scripts == s

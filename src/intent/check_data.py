@@ -15,13 +15,16 @@ def keys(df):
 def find_problems(splits: dict) -> list[str]:
     problems = []
     names = list(splits)
+    # tokenize each split once instead of once per pair
+    key_series = {name: keys(df) for name, df in splits.items()}
+    key_sets = {name: set(s) for name, s in key_series.items()}
     for i, name in enumerate(names):
-        frame = splits[name].assign(key=keys(splits[name]))
+        frame = splits[name].assign(key=key_series[name])
         conflicts = int((frame.groupby("key")["label"].nunique() > 1).sum())
         if conflicts:
             problems.append(f"{name}: {conflicts} messages carry more than one label")
         for other in names[i + 1:]:
-            shared = len(set(frame["key"]) & set(keys(splits[other])))
+            shared = len(key_sets[name] & key_sets[other])
             if shared:
                 problems.append(f"leakage: {shared} messages appear in both {name} and {other}")
     return problems
