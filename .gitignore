@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+
+# models, gated data and anything containing dataset text
+artifacts/
+data/**/*.csv
+reports/**/*.csv
+configs/runs/
+*.zip
+*.joblib
+*.pt
+*.safetensors
+*.crdownload

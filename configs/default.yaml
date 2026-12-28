@@ -1,0 +1,29 @@
+seed: 42
+dataset: Badhon/BanglaEComIntent
+data_dir: data          # optional local CSVs: data/train.csv, data/human_dev.csv, ...
+artifacts_dir: artifacts
+reports_dir: reports
+
+baseline:
+  C: 4.0
+  char_ngrams: [2, 5]
+  word_ngrams: [1, 2]
+
+bilstm:
+  embed_dim: 128
+  hidden_dim: 128
+  dropout: 0.3
+  max_len: 32
+  batch_size: 64
+  epochs: 20
+  lr: 0.002
+  patience: 4
+
+transformer:
+  model_name: csebuetnlp/banglishbert   # compare with: xlm-roberta-base
+  max_len: 48
+  batch_size: 32
+  epochs: 5
+  lr: 0.00003
+  patience: 2
+  warmup_ratio: 0.1
